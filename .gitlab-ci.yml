@@ -1,0 +1,14 @@
+stages:
+  - build
+
+build:
+  stage: build
+  image: python:3.12
+  script:
+    - pip install -r requirements.txt pyinstaller
+    - bash build.sh
+  artifacts:
+    name: uptime-cli-$CI_COMMIT_SHORT_SHA
+    paths:
+      - dist/uptime-cli
+    expire_in: 30 days

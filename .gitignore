@@ -1,0 +1,6 @@
+.idea/
+*.pkl
+/uptime-cli.spec
+build/
+dist/
+checks/
