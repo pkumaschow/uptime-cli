@@ -1,0 +1,12 @@
+.git/
+.gitignore
+.idea/
+.venv/
+build/
+checks/
+dist/
+*.pkl
+*.spec
+*.md
+*.sh
+.gitlab-ci.yml

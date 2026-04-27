@@ -102,6 +102,53 @@ client.close()
 | `checks/{pk}_check.json` | Full check object from the API |
 | `checks/{pk}_script.json` | `{"name": "...", "script": "..."}` — the monitoring script |
 
+## Docker
+
+### Build
+
+```bash
+docker build -t uptime-cli .
+```
+
+### Run
+
+```bash
+# Active outages
+docker run --rm -e UPTIME_API_KEY=<your_api_key> uptime-cli outages --ongoing
+
+# Paused checks
+docker run --rm -e UPTIME_API_KEY=<your_api_key> uptime-cli checks --paused
+
+# Save all checks to the current directory
+docker run --rm \
+  -e UPTIME_API_KEY=<your_api_key> \
+  -v "$(pwd)/checks:/home/appuser/checks" \
+  uptime-cli checks --save-all
+```
+
+### Cache persistence
+
+By default the cache is lost when the container exits. Mount a host directory to preserve it across runs:
+
+```bash
+docker run --rm \
+  -e UPTIME_API_KEY=<your_api_key> \
+  -v "$HOME/.cache/uptime-cli:/home/appuser/.cache/uptime-cli" \
+  uptime-cli outages --ongoing
+```
+
+### Using the registry image
+
+The CI pipeline pushes a Docker image to the homelab registry on every commit:
+
+```bash
+docker pull gitlab.homelab.com:5050/peterk/uptime-cli:latest
+docker run --rm -e UPTIME_API_KEY=<your_api_key> \
+  gitlab.homelab.com:5050/peterk/uptime-cli:latest outages --ongoing
+```
+
+> **Note:** The homelab registry is HTTP only. Add `gitlab.homelab.com:5050` to your Docker daemon's `insecure-registries` list before pulling.
+
 ## Building a standalone binary
 
 ```bash
